@@ -11,17 +11,23 @@ os.environ["PYGAME_HIDE_SUPPORT_PROMPT"] = "1"
 
 import pygame
 
+from player import Player
+
+
 
 def main():
     print("Starting Asteroids!")
-    print(f"Screen width: {SCREEN_WIDTH}")
-    print(f"Screen height: {SCREEN_HEIGHT}")
+
+    x = SCREEN_WIDTH / 2
+    y = SCREEN_HEIGHT / 2
 
     pygame.init()
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
 
     fps = pygame.time.Clock()
     dt = 0
+
+    player_instance = Player(x,y)
 
 
     run = True
@@ -33,6 +39,7 @@ def main():
 
         dt = (fps.tick(60)/1000)
         screen.fill((0,0,0))
+        player_instance.draw(screen)
         pygame.display.flip()
 
 
