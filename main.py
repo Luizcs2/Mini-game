@@ -39,6 +39,7 @@ def main():
 
         dt = (fps.tick(60)/1000)
         screen.fill((0,0,0))
+        player_instance.update(dt)
         player_instance.draw(screen)
         pygame.display.flip()
 
