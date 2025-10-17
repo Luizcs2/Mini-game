@@ -36,31 +36,36 @@ def main():
     player1 = Player(x,y)
     AsteroidField()
 
+    gameover = False
     running = True
     while running:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 running = False
 
-
         dt = (fps.tick(60)/1000)
         screen.fill((0,0,0))
-        updatable.update(dt)
 
-        for asteroid in asteroids:
-            if asteroid.collision(player1) == True :
-                print("GAME OVER!")
-                running = False
-                break
+        if not gameover:
+            updatable.update(dt)
 
-        for sprite in drawable:
-            sprite.draw(screen)
+            for asteroid in asteroids:
+                if asteroid.collision(player1) == True:
+                    gameover = True
+                    break
+
+            for sprite in drawable:
+                sprite.draw(screen)
+        else:
+            font = pygame.font.Font(None, 72)
+            text_surface = font.render("GAME OVER", True, (255, 0, 0))
+
+            screen.blit(text_surface, (SCREEN_WIDTH / 2 - 200, SCREEN_HEIGHT / 2 - 50))
+            pygame.display.flip()
+            pygame.time.wait(3000)
+            running=False
 
         pygame.display.flip()
-
-
-
-
 
 if __name__ == "__main__":
     main()
